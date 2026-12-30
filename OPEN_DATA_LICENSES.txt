@@ -1,5 +1,5 @@
-AI-CLEANVIEW EUROPA — MANDATORY PRIMARY OPEN-DATA ATTRIBUTIONS
-================================================================
+AI-CLEANVIEW EUROPA v2.0 — MANDATORY PRIMARY OPEN-DATA ATTRIBUTIONS
+===================================================================
 
 1. GERMANY — BUNDESNETZAGENTUR MARKTSTAMMDATENREGISTER (MaStR)
    Quelle: Bundesnetzagentur für Elektrizität, Gas, Telekommunikation, Post und Eisenbahnen —
@@ -8,9 +8,12 @@ AI-CLEANVIEW EUROPA — MANDATORY PRIMARY OPEN-DATA ATTRIBUTIONS
    Änderungsvermerk: Daten wurden bearbeitet/aggregiert (>= 1 MW Filter, Normalisierung,
    DSGVO-Rechtsform-Maskierung nicht-juristischer Personen, Entfernung sämtlicher Kontaktfelder).
 
-2. GREAT BRITAIN — NATIONAL ENERGY SYSTEM OPERATOR (NESO)
+2. GREAT BRITAIN — NATIONAL ENERGY SYSTEM OPERATOR (NESO) & UK OGL v3.0
    Contains data sourced from the NESO Data Portal (Transmission Entry Capacity Register & GIS
    Boundaries for GB Grid Supply Points), licensed under the NESO Open Data Licence / OGL v3.0.
+   Wave-2 UK ETYS Geocoder additionally cites UK Government DESNZ REPD / DUKES 5.11 and ONS Index
+   of Place Names (Crown copyright, Open Government Licence v3.0) and SSEN Transmission ETYS 25
+   Substation Code Index (CC BY 4.0). Zero OpenStreetMap / ODbL data is used.
    AI-Cleanview Europa is an independent product and is neither affiliated with nor endorsed by NESO.
 
 3. EUROPEAN UNION / ESA — COPERNICUS SENTINEL-2
