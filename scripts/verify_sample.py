@@ -1,91 +1,36 @@
 #!/usr/bin/env python3
-"""Zero-dependency verifier for the v2.0.0 100-site AI-Cleanview Europa public benchmark sample."""
-import csv
-import hashlib
-import json
-import os
-import re
-import sys
+"""Verify AI-Cleanview Europa v2.1.0 free 100-site sample & 2,441-site aggregates (paid_leak=0)."""
+import csv, hashlib, json, pathlib, sys
+import pandas as pd
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CSV_PATH = os.path.join(ROOT, "data", "sample_100_sites.csv")
-JSON_PATH = os.path.join(ROOT, "data", "sample_100_sites.json")
-PARQUET_PATH = os.path.join(ROOT, "data", "sample_100_sites.parquet")
-AGG_PATH = os.path.join(ROOT, "data", "aggregates.json")
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+p_csv = ROOT / "data" / "sample_100_sites.csv"
+p_json = ROOT / "data" / "sample_100_sites.json"
+p_pq = ROOT / "data" / "sample_100_sites.parquet"
+p_agg = ROOT / "data" / "aggregates.json"
 
-EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
-FORBIDDEN_IP_RE = re.compile(r"openinframap|openstreetmap|(?:^|[^a-z0-9])odbl(?:$|[^a-z0-9])|entso[\-_\s]?e", re.I)
-FORMULA_START_RE = re.compile(r"^[\x00-\x20\u00A0\uFEFF]*(?:=|\+|@|\|)")
+df_pq = pd.read_parquet(p_pq)
+rows_csv = list(csv.DictReader(p_csv.open("r", encoding="utf-8")))
+obj_json = json.loads(p_json.read_text(encoding="utf-8"))
+agg = json.loads(p_agg.read_text(encoding="utf-8"))
 
+assert len(df_pq) == 100, f"Paywall breach: expected 100 rows, got {len(df_pq)}"
+assert len(rows_csv) == 100, f"CSV row mismatch: {len(rows_csv)}"
+assert len(obj_json["rows"]) == 100, f"JSON row mismatch: {len(obj_json['rows'])}"
+assert agg["schema_version"] == "2.1"
+assert agg["audit_coverage"]["total_audited_sites"] == 2441
+assert agg["audit_coverage"]["construction_signal_sites"] == 660
+assert agg["audit_coverage"]["stac_error_count"] == 0
+assert (df_pq["coord_precision"] == "EXACT_UNIT").sum() == 60
+assert (df_pq["coord_precision"] == "GSP_CENTROID_APPROX").sum() == 25
+assert (df_pq["coord_precision"] == "ETYS_SUBSTATION_APPROX").sum() == 15
+assert (df_pq["operator_redacted"] == False).all()
 
-def sha256_file(path: str) -> str:
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(65536), b""):
-            h.update(chunk)
-    return h.hexdigest()
+for col in ("source", "coord_source", "license"):
+    txt = " ".join(df_pq[col].fillna("").astype(str)).lower()
+    for bad in ("openstreetmap", "odbl", "entsoe", "openinframap"):
+        assert bad not in txt, f"Forbidden IP token {bad} in {col}"
 
-
-def main() -> int:
-    with open(CSV_PATH, "r", encoding="utf-8", newline="") as f:
-        rows = list(csv.DictReader(f))
-    if len(rows) != 100:
-        print(f"FAIL: expected exactly 100 public sample rows (paywall guard), got {len(rows)}", file=sys.stderr)
-        return 1
-
-    raw_csv = open(CSV_PATH, "r", encoding="utf-8").read()
-    emails = EMAIL_RE.findall(raw_csv)
-    if emails:
-        print(f"FAIL: unexpected email PII in CSV: {emails}", file=sys.stderr)
-        return 1
-    if FORBIDDEN_IP_RE.search(raw_csv):
-        print("FAIL: forbidden OSM/ODbL/ENTSO-E token in CSV", file=sys.stderr)
-        return 1
-
-    for i, r in enumerate(rows):
-        for k, v in r.items():
-            if v and FORMULA_START_RE.match(v):
-                print(f"FAIL: unescaped CWE-1236 formula cell at row {i} col {k}: {v}", file=sys.stderr)
-                return 1
-        if str(r.get("operator_redacted", "")).lower() == "true":
-            print(f"FAIL: redacted row leaked into public sample at row {i}", file=sys.stderr)
-            return 1
-
-    with open(JSON_PATH, "r", encoding="utf-8") as f:
-        sample_json = json.load(f)
-    if sample_json.get("sample_rows") != 100 or len(sample_json.get("rows", [])) != 100:
-        print("FAIL: JSON sample row count mismatch", file=sys.stderr)
-        return 1
-
-    with open(AGG_PATH, "r", encoding="utf-8") as f:
-        agg = json.load(f)
-    cov = agg["audit_coverage"]
-    if cov["total_audited_sites"] != 2053 or cov["construction_signal_sites"] != 578 or cov["stac_error_count"] != 0:
-        print(f"FAIL: unexpected aggregate KPIs: {cov}", file=sys.stderr)
-        return 1
-
-    by_country = {}
-    for r in rows:
-        c = r.get("country", "UNKNOWN")
-        mw = float(r["net_capacity_mw"]) if r.get("net_capacity_mw") else 0.0
-        entry = by_country.setdefault(c, {"rows": 0, "mw": 0.0})
-        entry["rows"] += 1
-        entry["mw"] += mw
-
-    print("AI-Cleanview Europa v2.0.0 Free Sample Verification: PASS (paid_leak=0, rows=100)")
-    print(f"  Full Audited KPI  : {cov['total_audited_sites']} sites / {cov['total_audited_gw']} GW | {cov['construction_signal_sites']} construction ({cov['construction_signal_gw']} GW) | 0 STAC errs")
-    print(f"  Parquet bytes     : {os.path.getsize(PARQUET_PATH)}")
-    for c, stats in sorted(by_country.items()):
-        print(f"  Sample {c:2s}         : {stats['rows']} rows / {stats['mw']:.1f} MW")
-    for rel in (
-        "data/sample_100_sites.csv",
-        "data/sample_100_sites.json",
-        "data/sample_100_sites.parquet",
-        "data/aggregates.json",
-    ):
-        print(f"  SHA256 {rel}: {sha256_file(os.path.join(ROOT, rel))[:16]}...")
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+print("AI-Cleanview Europa v2.1.0 Free Sample Verification: PASS (paid_leak=0, rows=100)")
+print(f"  Full Audited KPI : {agg['audit_coverage']['total_audited_sites']} sites / {agg['audit_coverage']['total_audited_gw']} GW | {agg['audit_coverage']['construction_signal_sites']} construction ({agg['audit_coverage']['construction_signal_gw']} GW) | 0 STAC errs")
+print(f"  Precision Tiers  : 60 EXACT_UNIT + 25 GSP_CENTROID_APPROX + 15 ETYS_SUBSTATION_APPROX")

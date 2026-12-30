@@ -1,105 +1,69 @@
-# EU & UK Utility-Scale BESS Grid Queue Benchmark (`v2.0.0` · `2026`) — Sentinel-2 Phantom-Queue Audit & 100-Site Free Sample
+# EU BESS Grid-Queue & Sentinel-2 Phantom-Queue Benchmark (`v2.1.0`)
 
-**AI-Cleanview Europa `v2.0.0` Open Benchmark — `2,053` Utility BESS Sites Audited via Copernicus Sentinel-2 L2A (`100.0%` Coverage · `0` STAC Errors · `0` Cloud-Masked · `100`-Site Free Sample · `0` PII · `0` OSM/ODbL · `0` ENTSO-E A44)**
+[![Verify Free Sample & Aggregates](https://github.com/Liebreich-Software/eu-bess-grid-queue-benchmark-2026/actions/workflows/ci.yml/badge.svg)](https://github.com/Liebreich-Software/eu-bess-grid-queue-benchmark-2026/actions/workflows/ci.yml)
+[![License: CC-BY-4.0](https://img.shields.io/badge/License-CC--BY--4.0-blue.svg)](OPEN_DATA_LICENSES.txt)
 
-Live interactive explorer, 1080p walkthrough & full `2,053`-site audited datasets (instant Stripe checkout, automated signed download vault, zero sales calls):  
-👉 **[https://liebreichsoftware.com/cleanview/#pricing](https://liebreichsoftware.com/cleanview/#pricing)** · 🎬 **[65s 1080p Product Demo](https://liebreichsoftware.com/assets/demos/ai-cleanview-europa-bess.html)**
+> **Primary-Source Satellite Earthworks Audit of `2,441` European Utility-Scale Battery Storage (`BESS >= 1 MW`) Sites (`296.90 GW`)** across Germany (`BNetzA MaStR`) and Great Britain (`NESO TEC Register` + Wave-2 `OGL v3.0` UK ETYS Substation Geocoder) using Copernicus **Sentinel-2 L2A** multi-scene earthworks composites (`2024 -> 2026`).
 
----
-
-## Headline Empirical Finding (`2,053` Audited DE + UK Utility BESS Sites · `162.66 GW`)
-
-Between **Apr–Oct 2024** (baseline) and **Apr–Oct 2026** (latest), we audited **`1,601` unique spatial clusters (`2,053` utility-scale `>= 1 MW` BESS projects totaling `162.66 GW`)** using season-matched multi-scene Copernicus Sentinel-2 L2A composites (`ΔNDVI`, `ΔNDBI`, **Bare Soil Index `ΔBSI`**, and `SCL=5` bare/built fraction):
-
-| Optical Verification Class | Sites | % of Sites | Capacity (MW) | Capacity (GW) | Market Interpretation |
-|---|---:|---:|---:|---:|---|
-| **`CONSTRUCTION_SIGNAL`** | **`578`** | **`28.2%`** | **`31,328.3`** | **`31.33 GW`** | Active earthworks / civil construction detected (`495` DE `7.68 GW` + `83` UK `23.65 GW`) |
-| **`STABLE_SITE`** | **`966`** | **`47.1%`** | **`102,196.7`** | **`102.20 GW`** | Zero optical earthworks detected — elevated **phantom-queue / stalled risk** (`580` DE `7.62 GW` + `386` UK `94.57 GW`) |
-| **`SURFACE_CHANGE_DETECTED`** | `324` | `15.8%` | `19,489.9` | `19.49 GW` | Moderate non-seasonal surface disturbance (`245` DE `2.54 GW` + `79` UK `16.95 GW`) |
-| **`VEGETATION_REBOUND_OR_SEASONAL`** | `185` | `9.0%` | `9,649.4` | `9.65 GW` | Seasonal crop/vegetation recovery (`142` DE `1.55 GW` + `43` UK `8.10 GW`) |
-| **Total Audited (`v2.0.0`)** | **`2,053`** | **`100.0%`** | **`162,664.3`** | **`162.66 GW`** | **`0` STAC errors · `0` cloud-masked · `1,426` HIGH / `435` MEDIUM / `192` LOW confidence** |
-
-### Germany (`BNetzA MaStR`) vs. Great Britain (`NESO TEC`) Breakdown
-
-| Market & Coordinate Precision | Audited Sites | Audited GW | Active Construction Signals | Stable / Phantom-Risk Rate | Confidence Posture |
-|---|---:|---:|---:|---:|---|
-| **Germany (`BNetzA MaStR`, `EXACT_UNIT`)** | `1,462` | `19.40 GW` | **`495` (`33.9%` · `7.68 GW`)** | `580` (`39.7%` · `7.62 GW`) | **`1,426` HIGH** · `31` MEDIUM · `5` LOW |
-| **Great Britain (`NESO TEC`, `GSP_CENTROID_APPROX`)** | `591` | `143.27 GW` | **`83` (`14.0%` · `23.65 GW`)** | **`386` (`65.3%` · `94.57 GW`)** | `404` MEDIUM · `187` LOW *(capped honestly at substation level)* |
-
-> **Wave-2 UK ETYS Expansion (`+388` UK Sites / `+134.23 GW` Geocoded via Pure `OGL v3.0`):** In addition to the `2,053` sites audited in `v2.0.0`, our pure `OGL v3.0` / `NESO Open Data Licence` geocoder (DESNZ REPD, DESNZ DUKES 5.11, NESO FES/Gnode/tRESP/CM OSGR, ONS IPN — `0%` OSM/ODbL) unlocked **`+388` previously unmatched UK transmission substation projects (`+134.23 GW`, incl. Eggborough, Walpole, Didcot, Brinsworth, Daines)**, lifting geocoded UK coverage to **`979` projects (`277.5 GW`)** and the combined DE+UK pipeline to **`2,441` sites (`296.9 GW`)**.
-
-### Top German Grid Operators & Bundesländer (Audited BESS `>= 1 MW`)
-
-| DE Grid Operator (`grid_node`) | Audited Sites | Audited MW | Construction Signals | Stable / No-Earthworks |
-|---|---:|---:|---:|---:|
-| **50Hertz Transmission GmbH** | `13` | `4,888.3` | `6` | `5` |
-| **Amprion GmbH** | `18` | `2,135.5` | `6` | `7` |
-| **Mitteldeutsche Netzgesellschaft Strom mbH (MITNETZ)** | `99` | `1,618.3` | `44` | `20` |
-| **Bayernwerk Netz GmbH** | `243` | `1,125.5` | `84` | `82` |
-| **Westnetz GmbH** | `107` | `1,074.6` | `48` | `41` |
-| **E.DIS Netz GmbH** | `88` | `1,015.9` | `18` | `43` |
-
-### Selected High-Confidence Construction Signals (Corporate Legal Entities Only · `0` PII)
-
-| MaStR ID | Project | MW | Operator | Bundesland | Optical Score | `ΔNDVI` | `ΔBSI` | Epochs |
-|---|---|---:|---|---|---:|---:|---:|---|
-| `SEE913938308608` | GigaBattery Lippendorf 1000 | `1,000.0` | LEAG Clean Power GmbH | Sachsen | `43.8` | `-0.139` | `+0.084` | `2024-04 -> 2026-04` |
-| `SEE988710642065` | GigaBattery Boxberg 1000 | `1,000.0` | LEAG Clean Power GmbH | Sachsen | `29.2` | `-0.123` | `+0.059` | `2024-09 -> 2026-09` |
-| `SEE965131234796` | Batteriespeicher Westfalen 3 | `538.0` | RWE Generation SE | Nordrhein-Westfalen | `76.3` | `-0.252` | `+0.180` | `2024-07 -> 2026-08` |
-| `SEE973775651954` | Batteriespeicher Gundremmingen 1 | `391.0` | RWE Generation SE | Bayern | `76.3` | `-0.372` | `+0.132` | `2024-09 -> 2026-10` |
-| `SEE920963364875` | ECO POWER SIX | `300.0` | ECO POWER SIX GmbH | Baden-Württemberg | `100.0` | `-0.530` | `+0.298` | `2024-08 -> 2026-08` |
-| `SEE967459235615` | BESS_Sabel | `210.0` | East Energy PV Wiendorf GmbH & Co.KG | Mecklenburg-Vorpommern | `100.0` | `-0.350` | `+0.385` | `2024-09 -> 2026-09` |
-| `SEE933642768734` | ECO POWER FOUR B | `103.4` | ECO POWER FOUR GmbH | Rheinland-Pfalz | `100.0` | `-0.608` | `+0.500` | `2024-08 -> 2026-08` |
+- **Live Interactive Explorer & Institutional Datasets (`2,441`-Site Paid Packs `€490` / `€1,490` · Final Prices per § 19 UStG):** [liebreichsoftware.com/cleanview/](https://liebreichsoftware.com/cleanview/#pricing)
+- **Interactive HTML Preview Demo:** [liebreichsoftware.com/assets/demos/ai-cleanview-europa-bess.html](https://liebreichsoftware.com/assets/demos/ai-cleanview-europa-bess.html)
 
 ---
 
-## Included in This Free Public Sample (`data/` · Strictly `100` Rows)
+## Headline Verified Findings (`v2.1.0` — `2,441` Audited Sites · `83.3%` of `2,930`-Site Queue)
 
-The full **`2,053`-site** audited tables (Parquet + CWE-1236-safe CSV + RFC 7946 GeoJSON + TSO Phantom-Queue Risk Matrix) are licensed commercially on [liebreichsoftware.com/cleanview/#pricing](https://liebreichsoftware.com/cleanview/#pricing). This repository ships a **strictly `100`-site stratified sample (`60` DE + `40` UK)** plus verified aggregate statistics:
+- **Coverage:** **`2,441` utility BESS sites (`296.90 GW`)** across `1,831` unique geographic clusters (`1,832` wave-cluster evaluations · **`0` STAC errors** · `1` cloud-masked site).
+- **Three Transparent Coordinate-Precision Tiers (`coord_precision`):**
+  - **Germany `EXACT_UNIT` (`BNetzA MaStR`):** `1,462` sites (`19.40 GW`) · `1,426` `HIGH` confidence.
+  - **Great Britain `GSP_CENTROID_APPROX` (Wave-1 `NESO TEC`):** `591` sites (`143.27 GW`) · conservatively capped at `MEDIUM`/`LOW` confidence.
+  - **Great Britain `ETYS_SUBSTATION_APPROX` (Wave-2 `OGL v3.0` UK ETYS Geocoder):** `388` sites (`134.23 GW`) · `82` construction signals (`22.69 GW`) · conservatively capped at `MEDIUM`/`LOW`/`CLOUD_MASKED` (`0` false `HIGH` ratings).
+- **Remaining Unmatched Queue:** `489` sites (`177.15 GW`) without public WGS84/OSGR coordinates (predominantly new/offshore UK substations).
 
-| File | Format | Rows | Purpose |
-|---|---|---:|---|
-| [`data/sample_100_sites.csv`](data/sample_100_sites.csv) | RFC 4180 CSV (`CWE-1236`-safe) | `100` | Human- & Excel-readable sample (all `66` v2.0 schema columns incl. Sentinel-2 indices & STAC provenance) |
-| [`data/sample_100_sites.parquet`](data/sample_100_sites.parquet) | Apache Parquet (`zstd`) | `100` | Columnar sample ready for DuckDB, Polars, Pandas, Databricks & Snowflake |
-| [`data/sample_100_sites.json`](data/sample_100_sites.json) | Strict RFC 8259 JSON | `100` | API-ready sample with metadata & attributions |
-| [`data/aggregates.json`](data/aggregates.json) | JSON | Summary | Verified `2,053`-site DE + UK Sentinel-2 KPIs, Top-15 signals & Top-30 TSO/region matrix |
-
-### Quickstart Verification (Zero `pip install`)
-
-```bash
-python3 scripts/verify_sample.py
-sha256sum -c SHA256SUMS.txt
-```
-
-```python
-import duckdb
-df = duckdb.sql("""
-  SELECT country, sentinel_status, COUNT(*) AS sites, ROUND(SUM(net_capacity_mw), 1) AS total_mw
-  FROM 'data/sample_100_sites.parquet'
-  GROUP BY country, sentinel_status
-  ORDER BY total_mw DESC
-""").df()
-print(df)
-```
+| Sentinel-2 Earthworks Classification | Audited Sites | Share (%) | Capacity (GW) | DE Sites (`GW`) | UK Sites (`GW`) |
+|---|---:|---:|---:|---|---|
+| **`CONSTRUCTION_SIGNAL`** | **660** | **27.0%** | **54.02** | 495 (`7.68 GW`) | 165 (`46.33 GW`) |
+| **`STABLE_SITE`** *(phantom-queue / stalled risk)* | **1,135** | **46.5%** | **166.19** | 580 (`7.62 GW`) | 555 (`158.57 GW`) |
+| `SURFACE_CHANGE_DETECTED` | 417 | 17.1% | 48.20 | 245 (`2.54 GW`) | 172 (`45.66 GW`) |
+| `VEGETATION_REBOUND_OR_SEASONAL` | 228 | 9.3% | 27.99 | 142 (`1.55 GW`) | 86 (`26.44 GW`) |
+| `CLOUD_MASKED` | 1 | 0.0% | 0.50 | 0 (`0.00 GW`) | 1 (`0.50 GW`) |
+| **Total Audited (`v2.1.0`)** | **2,441** | **100.0%** | **296.90** | **1,462 (`19.40 GW`)** | **979 (`277.50 GW`)** |
 
 ---
 
-## Full Audited Production Datasets (Instant Stripe Checkout — Zero Sales Calls)
+## Top 10 High-Confidence Corporate Construction Signals (`DE`, `EXACT_UNIT`, `HIGH` Confidence)
 
-| Pack | Price (`§ 19 UStG` Final Price) | Included Deliverables | Instant Checkout |
-|---|---:|---|---|
-| **DE + UK BESS Queue Snapshot (`v2.0`)** | **`€490`** *(one-time)* | Full **`2,053`-site** Sentinel-2 L2A audited Parquet + CSV + RFC 7946 GeoJSON + `1,467` DE BESS + `2,170` UK NESO TEC + SHA-256 manifest | **[Buy Instantly](https://liebreichsoftware.com/cleanview/#pricing)** |
-| **EU Institutional Bundle (`v2.0`)** | **`€1,490`** *(one-time)* | Everything above + full `55,424` DE MaStR `>= 1 MW` utility register + **TSO Phantom-Queue Risk Matrix** + Unmatched Queue Diagnostic + Wave-2 `+388` UK ETYS merge kit + **4 quarterly drops (12 mo)** | **[Buy Instantly](https://liebreichsoftware.com/cleanview/#pricing)** |
-| **Team Live Feed** | **`€490 / mo`** *(cancel anytime)* | Full Institutional Bundle immediate download + weekly DE MaStR / bi-weekly UK NESO / monthly Sentinel-2 earthworks change diffs | **[Subscribe Instantly](https://liebreichsoftware.com/cleanview/#pricing)** |
-
-*Final prices pursuant to § 19 UStG (German small-business exemption; no VAT charged). Instant automated Stripe checkout & cryptographically signed download vault — B2B PO / SEPA / XRechnung 3.0 invoice also available at [liebreichsoftware.com/cleanview/#pricing](https://liebreichsoftware.com/cleanview/#pricing).*
+| # | MaStR ID | Project | MW | Operator | Region | Score | `ΔNDVI` / `ΔBSI` |
+|---:|---|---|---:|---|---|---:|---|
+| 1 | `SEE913938308608` | GigaBattery Lippendorf 1000 | 1,000.0 | LEAG Clean Power GmbH | Sachsen | 43.8 | -0.1393 / +0.0838 |
+| 2 | `SEE988710642065` | GigaBattery Boxberg 1000 | 1,000.0 | LEAG Clean Power GmbH | Sachsen | 29.2 | -0.1227 / +0.0593 |
+| 3 | `SEE965131234796` | Batteriespeicher Westfalen 3 | 538.0 | RWE Generation SE | Nordrhein-Westfalen | 76.3 | -0.2523 / +0.1802 |
+| 4 | `SEE973775651954` | Batteriespeicher Gundremmingen 1 | 391.0 | RWE Generation SE | Bayern | 76.3 | -0.3720 / +0.1322 |
+| 5 | `SEE920963364875` | ECO POWER SIX | 300.0 | ECO POWER SIX GmbH | Baden-Württemberg | 100.0 | -0.5299 / +0.2981 |
+| 6 | `SEE967459235615` | BESS_Sabel | 210.0 | East Energy PV Wiendorf GmbH & Co.KG | Mecklenburg-Vorpommern | 100.0 | -0.3504 / +0.3852 |
+| 7 | `SEE916532936024` | Batteriespeicher Westfalen 1 | 140.0 | RWE Generation SE | Nordrhein-Westfalen | 76.3 | -0.2523 / +0.1802 |
+| 8 | `SEE933642768734` | ECO POWER FOUR B | 103.3 | ECO POWER FOUR GmbH | Rheinland-Pfalz | 100.0 | -0.6078 / +0.5000 |
+| 9 | `SEE963590578451` | ECO POWER FOUR C | 103.3 | ECO POWER FOUR GmbH | Rheinland-Pfalz | 100.0 | -0.6078 / +0.5000 |
+| 10 | `SEE982668250747` | ECO POWER FOUR A | 103.3 | ECO POWER FOUR GmbH | Rheinland-Pfalz | 100.0 | -0.6078 / +0.5000 |
 
 ---
 
-## Compliance & Mandatory Primary Open-Data Attributions
+## What Is Included in This Public Repository (Free Sample Strictly Capped at 100 Sites)
 
-- **Zero Natural-Person PII:** Strict incorporated/public legal-form allowlist (`GmbH`, `UG`, `AG`, `SE`, `GmbH & Co. KG`, `KG`, `OHG`, `eG`, `KdöR/AöR`, `Ltd/PLC/LLP`); all natural persons / sole traders deterministically redacted (`0` audit violations).
-- **Zero Contaminated Sources:** `0%` OpenStreetMap / ODbL and `0%` ENTSO-E A44 commercial power-exchange data.
-- **Full Attributions:** See [`OPEN_DATA_LICENSES.txt`](OPEN_DATA_LICENSES.txt) (BNetzA MaStR `DL-DE-BY-2.0`, NESO Data Portal `NESO Open Data Licence / OGL v3.0`, UK DESNZ/ONS `OGL v3.0`, `Contains modified Copernicus Sentinel data [2026]`).
+- [`data/sample_100_sites.parquet`](data/sample_100_sites.parquet) · [`data/sample_100_sites.csv`](data/sample_100_sites.csv) · [`data/sample_100_sites.json`](data/sample_100_sites.json) — **Strictly `100` stratified non-redacted sample rows** covering all three precision tiers (`60` DE `EXACT_UNIT`, `25` UK `GSP_CENTROID_APPROX`, `15` UK `ETYS_SUBSTATION_APPROX`).
+- [`data/aggregates.json`](data/aggregates.json) — Complete verified `2,441`-site aggregate breakdowns (`by_country`, `by_wave`, `by_coord_precision`, `overall_status_breakdown`, `remaining_unmatched_queue`, `top15_high_confidence_construction_signals`, and top-40 TSO/regional risk matrix).
+- [`scripts/verify_sample.py`](scripts/verify_sample.py) & [`SHA256SUMS.txt`](SHA256SUMS.txt) — Deterministic schema, `CWE-1236`, zero-PII, zero-OSM/ODbL, and paywall (`<= 100` rows) verification script executed on every commit via GitHub Actions CI.
 
-*Independent technical data product by Liebreich Software. Not investment, grid-engineering, or legal advice (`§ 2 RDG`).*
+### Unlock Full `2,441`-Site Commercial Packs (`Parquet` + `CWE-1236 CSV` + `RFC 7946 GeoJSON`)
+- **DE+UK Utility BESS Sentinel-2 Snapshot (`€490`, one-time, final price per § 19 UStG):** All `2,441` audited sites (`296.90 GW`) in Parquet, CSV, and GeoJSON with SHA-256 checksums.
+- **Institutional EU Phantom-Queue Bundle (`€1,490`, one-time, final price per § 19 UStG):** Full `2,441`-site dataset + `TSO / Bundesland / UK GSP / UK ETYS TO` Phantom-Queue Risk Matrix + `489`-site remaining unmatched diagnostic.
+- **Instant Self-Serve Checkout:** [liebreichsoftware.com/cleanview/#pricing](https://liebreichsoftware.com/cleanview/#pricing)
+
+---
+
+## Compliance, Privacy & Mandatory Open-Data Attributions
+
+- **Zero Natural-Person PII:** Strict corporate legal-form allowlist (`226` individual/sole-trader operators redacted in the full dataset; `0` PII in public or paid tables).
+- **Zero Contaminated IP:** `0%` OpenStreetMap / ODbL and `0%` ENTSO-E A44 commercial exchange data.
+- **Germany (MaStR):** Bundesnetzagentur Marktstammdatenregister (MaStR) — Datenlizenz Deutschland – Namensnennung – Version 2.0 (DL-DE-BY-2.0, https://www.govdata.de/dl-de/by-2-0). Daten wurden bearbeitet/aggregiert.
+- **United Kingdom (NESO & OGL v3.0):** Contains data sourced from the NESO Data Portal (Transmission Entry Capacity Register), licensed under the NESO Open Data Licence / OGL v3.0. UK DESNZ REPD & DUKES 5.11 and ONS Index of Place Names (Crown copyright, Open Government Licence v3.0), and SSEN Transmission ETYS 25 Substation Code Index (CC BY 4.0). Zero OpenStreetMap / ODbL.
+- **Copernicus Sentinel-2:** Contains modified Copernicus Sentinel data [2026]
