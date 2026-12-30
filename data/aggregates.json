@@ -1,0 +1,387 @@
+{
+  "generated_utc": "2026-12-28T04:51:55Z",
+  "scope_policy": {
+    "mastr_min_mw": 1.0,
+    "entsoe_a44_included": false,
+    "osm_odbl_merged": false,
+    "gdpr_redaction_mode": "STRICT_INCORPORATED_ALLOWLIST_ONLY"
+  },
+  "attributions": {
+    "de_mastr": "Bundesnetzagentur Marktstammdatenregister (MaStR) — Datenlizenz Deutschland – Namensnennung – Version 2.0 (DL-DE-BY-2.0, https://www.govdata.de/dl-de/by-2-0). Daten wurden bearbeitet/aggregiert.",
+    "uk_neso": "Contains data sourced from the NESO Data Portal (Transmission Entry Capacity Register), licensed under the NESO Open Data Licence / OGL v3.0.",
+    "copernicus_sentinel2": "Contains modified Copernicus Sentinel data [2026]"
+  },
+  "source_urls": {
+    "de_mastr": "https://www.marktstammdatenregister.de/MaStR/",
+    "uk_neso_tec_csv": "https://api.neso.energy/dataset/cbd45e54-e6e2-4a38-99f1-8de6fd96d7c1/resource/17becbab-e3e8-473f-b303-3806f43a6a10/download/tec-register-17-december-2026.csv",
+    "copernicus_stac": "https://earth-search.aws.element84.com/v1/search"
+  },
+  "kpis": {
+    "de_total_units_1mw": 55424,
+    "de_total_mw_1mw": 350972.6,
+    "de_bess_units_1mw": 1467,
+    "de_bess_mw_total": 19555.6,
+    "de_bess_mw_planned": 14206.3,
+    "de_bess_mwh_total": 56314.4,
+    "de_operators_redacted": 6841,
+    "de_operators_verified_corp": 48583,
+    "uk_total_projects": 2170,
+    "uk_total_mw": 727751.9,
+    "uk_bess_projects": 1463,
+    "uk_bess_mw": 454489.9,
+    "uk_gate1_projects": 1003,
+    "uk_gate2_projects": 188,
+    "uk_operators_redacted": 14,
+    "sentinel2_sites_audited": 100,
+    "sentinel2_two_epoch_verified": 98,
+    "sentinel2_high_construction_signals": 30,
+    "sentinel2_surface_changes": 24,
+    "sentinel2_visual_chips": 24
+  },
+  "de_by_technology": {
+    "Nuclear": {
+      "units": 6,
+      "mw_total": 8114.0,
+      "mw_planned": 0.0,
+      "mw_operational": 0.0,
+      "mwh_storage": null
+    },
+    "Coal/Thermal": {
+      "units": 171,
+      "mw_total": 43579.0,
+      "mw_planned": 0.0,
+      "mw_operational": 29805.2,
+      "mwh_storage": null
+    },
+    "BESS": {
+      "units": 1467,
+      "mw_total": 19555.6,
+      "mw_planned": 14206.3,
+      "mw_operational": 5316.7,
+      "mwh_storage": 56314.4
+    },
+    "Gas/Thermal": {
+      "units": 2285,
+      "mw_total": 57631.5,
+      "mw_planned": 22425.1,
+      "mw_operational": 32145.4,
+      "mwh_storage": null
+    },
+    "Oil/Thermal": {
+      "units": 1784,
+      "mw_total": 7625.6,
+      "mw_planned": 14.2,
+      "mw_operational": 5780.7,
+      "mwh_storage": null
+    },
+    "Other Gas": {
+      "units": 56,
+      "mw_total": 2233.5,
+      "mw_planned": 6.5,
+      "mw_operational": 2141.8,
+      "mwh_storage": null
+    },
+    "Storage (Pumpspeicher)": {
+      "units": 111,
+      "mw_total": 10167.3,
+      "mw_planned": 153.0,
+      "mw_operational": 9891.9,
+      "mwh_storage": 2626397.0
+    },
+    "Solar": {
+      "units": 9418,
+      "mw_total": 47929.8,
+      "mw_planned": 7106.9,
+      "mw_operational": 40716.8,
+      "mwh_storage": null
+    },
+    "Heat/Thermal": {
+      "units": 137,
+      "mw_total": 2027.1,
+      "mw_planned": 2.3,
+      "mw_operational": 1723.7,
+      "mwh_storage": null
+    },
+    "Hydro": {
+      "units": 801,
+      "mw_total": 4781.6,
+      "mw_planned": 22.8,
+      "mw_operational": 4525.7,
+      "mwh_storage": null
+    },
+    "Biomass": {
+      "units": 1371,
+      "mw_total": 3692.6,
+      "mw_planned": 561.5,
+      "mw_operational": 2786.8,
+      "mwh_storage": null
+    },
+    "Waste/Thermal": {
+      "units": 154,
+      "mw_total": 2260.3,
+      "mw_planned": 95.9,
+      "mw_operational": 2067.8,
+      "mwh_storage": null
+    },
+    "Mine Gas": {
+      "units": 120,
+      "mw_total": 239.5,
+      "mw_planned": 0.0,
+      "mw_operational": 126.6,
+      "mwh_storage": null
+    },
+    "Gas Pressure": {
+      "units": 14,
+      "mw_total": 95.3,
+      "mw_planned": 0.0,
+      "mw_operational": 91.6,
+      "mwh_storage": null
+    },
+    "Wind": {
+      "units": 37497,
+      "mw_total": 140923.8,
+      "mw_planned": 55442.4,
+      "mw_operational": 82294.6,
+      "mwh_storage": null
+    },
+    "Geothermal": {
+      "units": 14,
+      "mw_total": 74.7,
+      "mw_planned": 12.0,
+      "mw_operational": 55.9,
+      "mwh_storage": null
+    },
+    "Sewage Gas": {
+      "units": 15,
+      "mw_total": 37.7,
+      "mw_planned": 2.2,
+      "mw_operational": 35.5,
+      "mwh_storage": null
+    },
+    "Water Pressure": {
+      "units": 2,
+      "mw_total": 2.4,
+      "mw_planned": 0.0,
+      "mw_operational": 2.4,
+      "mwh_storage": null
+    },
+    "Hydrogen": {
+      "units": 1,
+      "mw_total": 1.2,
+      "mw_planned": 0.0,
+      "mw_operational": 1.2,
+      "mwh_storage": null
+    }
+  },
+  "de_bess_by_region": {
+    "Sachsen": {
+      "units": 79,
+      "mw_total": 3402.8,
+      "mw_planned": 2965.4,
+      "mwh_total": 13859.1
+    },
+    "Bayern": {
+      "units": 486,
+      "mw_total": 3211.5,
+      "mw_planned": 2066.5,
+      "mwh_total": 7171.9
+    },
+    "Brandenburg": {
+      "units": 89,
+      "mw_total": 2986.6,
+      "mw_planned": 2619.1,
+      "mwh_total": 10271.7
+    },
+    "Nordrhein-Westfalen": {
+      "units": 150,
+      "mw_total": 2360.3,
+      "mw_planned": 1554.3,
+      "mwh_total": 4912.0
+    },
+    "Sachsen-Anhalt": {
+      "units": 83,
+      "mw_total": 1402.2,
+      "mw_planned": 811.0,
+      "mwh_total": 2971.6
+    },
+    "Niedersachsen": {
+      "units": 151,
+      "mw_total": 1252.5,
+      "mw_planned": 655.2,
+      "mwh_total": 3753.8
+    },
+    "Baden-Württemberg": {
+      "units": 135,
+      "mw_total": 1104.0,
+      "mw_planned": 826.6,
+      "mwh_total": 2822.3
+    },
+    "Mecklenburg-Vorpommern": {
+      "units": 69,
+      "mw_total": 940.1,
+      "mw_planned": 791.4,
+      "mwh_total": 3574.3
+    },
+    "Schleswig-Holstein": {
+      "units": 57,
+      "mw_total": 839.4,
+      "mw_planned": 465.4,
+      "mwh_total": 1835.0
+    },
+    "Rheinland-Pfalz": {
+      "units": 57,
+      "mw_total": 789.9,
+      "mw_planned": 621.4,
+      "mwh_total": 1756.6
+    },
+    "Saarland": {
+      "units": 19,
+      "mw_total": 556.1,
+      "mw_planned": 487.0,
+      "mwh_total": 1982.7
+    },
+    "Hessen": {
+      "units": 42,
+      "mw_total": 311.0,
+      "mw_planned": 146.4,
+      "mwh_total": 609.1
+    },
+    "Thüringen": {
+      "units": 35,
+      "mw_total": 289.8,
+      "mw_planned": 120.3,
+      "mwh_total": 608.7
+    },
+    "Bremen": {
+      "units": 5,
+      "mw_total": 84.4,
+      "mw_planned": 65.1,
+      "mwh_total": 144.3
+    },
+    "Hamburg": {
+      "units": 6,
+      "mw_total": 12.7,
+      "mw_planned": 1.2,
+      "mwh_total": 17.3
+    },
+    "Berlin": {
+      "units": 4,
+      "mw_total": 12.3,
+      "mw_planned": 10.1,
+      "mwh_total": 23.9
+    }
+  },
+  "uk_by_gate": {
+    "Gate 1": {
+      "projects": 1003,
+      "mw_total": 356426.4,
+      "bess_mw": 283975.0
+    },
+    "Unassigned / Pre-Reform": {
+      "projects": 979,
+      "mw_total": 337735.3,
+      "bess_mw": 148904.5
+    },
+    "Gate 2": {
+      "projects": 188,
+      "mw_total": 33590.2,
+      "bess_mw": 21610.3
+    }
+  },
+  "uk_by_technology": {
+    "BESS": {
+      "projects": 1463,
+      "mw_total": 454489.9,
+      "bess_mw": 454489.9
+    },
+    "Wind Offshore": {
+      "projects": 144,
+      "mw_total": 123348.8,
+      "bess_mw": 0.0
+    },
+    "Gas/Thermal": {
+      "projects": 87,
+      "mw_total": 59852.4,
+      "bess_mw": 0.0
+    },
+    "Wind Onshore": {
+      "projects": 325,
+      "mw_total": 31363.8,
+      "bess_mw": 0.0
+    },
+    "Hydro/Pumped": {
+      "projects": 52,
+      "mw_total": 17786.6,
+      "bess_mw": 0.0
+    },
+    "Nuclear": {
+      "projects": 9,
+      "mw_total": 17000.0,
+      "bess_mw": 0.0
+    },
+    "Solar": {
+      "projects": 48,
+      "mw_total": 12757.4,
+      "bess_mw": 0.0
+    },
+    "Biomass": {
+      "projects": 11,
+      "mw_total": 9045.0,
+      "bess_mw": 0.0
+    },
+    "CHP (Combined Heat and Power)": {
+      "projects": 12,
+      "mw_total": 811.0,
+      "bess_mw": 0.0
+    },
+    "Tidal": {
+      "projects": 7,
+      "mw_total": 800.0,
+      "bess_mw": 0.0
+    },
+    "Thermal": {
+      "projects": 7,
+      "mw_total": 249.1,
+      "bess_mw": 0.0
+    },
+    "Waste": {
+      "projects": 4,
+      "mw_total": 227.9,
+      "bess_mw": 0.0
+    },
+    "Reactive Compensation": {
+      "projects": 1,
+      "mw_total": 20.0,
+      "bess_mw": 0.0
+    }
+  },
+  "uk_by_host_to": {
+    "NGET": {
+      "projects": 1263,
+      "mw_total": 539766.2,
+      "bess_mw": 363447.1
+    },
+    "SHET": {
+      "projects": 434,
+      "mw_total": 97868.1,
+      "bess_mw": 36280.7
+    },
+    "SPT": {
+      "projects": 458,
+      "mw_total": 85943.1,
+      "bess_mw": 54762.0
+    },
+    "OFTO": {
+      "projects": 15,
+      "mw_total": 4174.5,
+      "bess_mw": 0.0
+    }
+  },
+  "sentinel2_status_breakdown": {
+    "HIGH_CONSTRUCTION_SIGNAL": 30,
+    "SURFACE_CHANGE_DETECTED": 24,
+    "STABLE_SITE": 38,
+    "VEGETATION_REBOUND_OR_SEASONAL": 6,
+    "STAC_QUERY_RETRY_NEEDED": 2
+  }
+}

@@ -1,0 +1,22 @@
+DUAL LICENSE NOTICE — `eu-bess-grid-queue-benchmark-2026`
+=========================================================
+
+1. DATA FILES (`data/*`)
+   The sample data files in `data/` are derived from official public registers and
+   satellite imagery and remain subject to their respective upstream open-data licenses
+   (full attributions in `OPEN_DATA_LICENSES.txt`):
+   - Germany BNetzA MaStR: Datenlizenz Deutschland – Namensnennung – Version 2.0 (DL-DE-BY-2.0)
+     https://www.govdata.de/dl-de/by-2-0
+   - Great Britain NESO TEC Register: NESO Open Data Licence / Open Government Licence v3.0 (OGL v3.0)
+     https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+   - Copernicus Sentinel-2: Modified Copernicus Sentinel data [2026]
+     Regulation (EU) 2021/696 & Delegated Regulation (EU) No 1159/2013
+
+2. REPOSITORY SCRIPTS & DOCUMENTATION (`scripts/*`, `README.md`)
+   MIT License — Copyright (c) 2026 Liebreich Software
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of the scripts and documentation in this repository (excluding upstream data
+   governed by Section 1 above) to deal in them without restriction, subject to
+   including this copyright and permission notice. PROVIDED "AS IS", WITHOUT
+   WARRANTY OF ANY KIND.
